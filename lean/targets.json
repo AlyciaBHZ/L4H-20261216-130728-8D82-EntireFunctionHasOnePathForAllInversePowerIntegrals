@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-130728-8D82-EntireFunctionHasOnePathForAllInversePowerIntegrals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8e9bfc60e4571b6ddcaf74f5f891a3abab04cc917ddc090b04de315f59e73b3f",
+      "source": {
+        "revision": "1dd82a22b28dcf0fdebc66923a657c534c88fe10",
+        "path": "README.md",
+        "sha256": "8cdef9e543ac999f371ce39fa12fd191de73d183dc57b88637a378f35e331aad",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, equation IV.6.3 immediately after Huber’s theorem.",
+        "prior_credit": "Huber proved the exponent-by-exponent result. Erdős posed the common-path strengthening. Hayman and Lingham attribute the affirmative answer to Lewis, Rossi and Weitsman. A later unsigned note derives the result from Wu’s theorem."
+      },
+      "reading": {
+        "en": {
+          "statement": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.\n\nDoes every such $f$ admit one locally rectifiable path $C$ to infinity such that, for every real $\\lambda>0$,\n\n$$\n\\int_C |f(z)|^{-\\lambda}\\,|dz|<\\infty?\n$$\n\nThe integral is the extended nonnegative arc-length integral, with integrand $+\\infty$ at a zero of $f$. Equivalently, parameterize $C$ by arc length on $[0,\\infty)$ and integrate with respect to the parameter.",
+          "title": "One escape path for all inverse-power integrals of a transcendental entire function",
+          "value": "One fixed path must have finite arc-length integrals for the whole family of inverse powers."
+        },
+        "zh": {
+          "statement": "趋于无穷远的路径是连续映射 $\\gamma:\\mathbb{R}\\to\\mathbb{C}$，满足 $t\\to+\\infty$ 时 $|\\gamma(t)|\\to+\\infty$。只用到它在 $[0,\\infty)$ 上的限制。\n\n对每个这样的 $f$，是否存在一条局部可求长且趋于无穷远的路径 $C$，使每个实数 $\\lambda>0$ 都满足\n\n$$\n\\int_C |f(z)|^{-\\lambda}\\,|dz|<\\infty?\n$$\n\n这里使用扩展非负弧长积分，在 $f$ 的零点取被积函数值 $+\\infty$。也可以将 $C$ 在 $[0,\\infty)$ 上按弧长参数化，再对参数积分。",
+          "title": "超越整函数沿同一条逃逸路径的所有负幂积分",
+          "value": "形式化目标要求同一条路径上的弧长积分对整个负幂族都有限。"
+        }
+      }
+    }
+  }
 }
