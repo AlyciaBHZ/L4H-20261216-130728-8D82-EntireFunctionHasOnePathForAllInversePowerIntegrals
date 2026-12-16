@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1f21431b0db62d269a77bcab726e40a3e1bf5e74c261560d9d28705ab7cb9b2d",
-      "source": {
-        "revision": "4acad30f5bfd777f3c79261d0746bbf61e54b8a5",
-        "path": "README.md",
-        "sha256": "0686156ef196ca0d904a4458f70af190fcfc8a69fcd992c0f4bc9fab86ef3dab",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, equation IV.6.3 immediately after Huber’s theorem.",
-        "prior_credit": "Huber proved the exponent-by-exponent result. Erdős posed the common-path strengthening. Hayman and Lingham attribute the affirmative answer to Lewis, Rossi and Weitsman. A later unsigned note derives the result from Wu’s theorem."
-      },
       "reading": {
         "en": {
           "statement": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.\n\nDoes every such $f$ admit one locally rectifiable path $C$ to infinity such that, for every real $\\lambda>0$,\n\n$$\n\\int_C |f(z)|^{-\\lambda}\\,|dz|<\\infty?\n$$\n\nThe integral is the extended nonnegative arc-length integral, with integrand $+\\infty$ at a zero of $f$. Equivalently, parameterize $C$ by arc length on $[0,\\infty)$ and integrate with respect to the parameter.",
@@ -35,7 +23,43 @@
           "title": "超越整函数沿同一条逃逸路径的所有负幂积分",
           "value": "形式化目标要求同一条路径上的弧长积分对整个负幂族都有限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The interval a=b has zero variation. Exponent zero is excluded, and the length of every escaping path is infinite. At a zero of f, the positive real power of the norm is zero and ENNReal inversion gives infinity. Each positive exponent may have its own finite integral value.",
+        "correspondence": {
+          "conclusion": "For each such function there exists a continuous, locally rectifiable path to infinity. For this one path and every real exponent strictly greater than zero, the extended arc-length integral of the reciprocal modulus power is strictly below infinity.",
+          "correspondence": "For an escaping locally rectifiable path, cumulative length tends to infinity because it dominates the distance from the starting point. Reparameterizing by arc length gives a path on [0,∞), and constant extension to negative times gives the Lean domain. Conversely, the Lean variation condition supplies the parameterization required for the frozen arc-length integral.",
+          "definitions": "A path escapes when its modulus tends to infinity. On each compact interval [a,b] with 0 ≤ a ≤ b, the arc-length parameterization has total variation b − a. The integral is the nonnegative Lebesgue integral on the nonnegative parameter ray.",
+          "hypotheses": "The preceding Huber paragraph supplies the ambient hypothesis of an entire function that is not a polynomial. The Lean implications use global complex differentiability and exclude agreement everywhere with the evaluation of any complex polynomial.",
+          "reviewer": "site-review-P-mI1qRrW4zx8wuWhsVD_GjfHicCYFNfWpbxZhWkKhU",
+          "scope": "The frozen target captures the yes-or-no existence assertion in IV.6.3. The other questions in item 6 concern growth and length. The 1961 registration records the original open question. Hayman and Lingham’s Update 2.10 and the later note document the affirmative answer. https://arxiv.org/pdf/1809.07200v1#page=27",
+          "source_statement": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6. The sentence immediately after Huber’s formula IV.6.2 asks “Does there exist a path C independent of λ so that for every λ > 0” and ends with the strict finiteness inequality in IV.6.3. https://users.renyi.hu/~p_erdos/1961-22.pdf#page=29"
+        },
+        "dependencies": "The source PR workflow obtains its Mathesis foundation from lean/environment at the maintenance head. Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 fix the declarations for differentiability, polynomial evaluation, continuity, filters, intervals, variation, powers, ENNReal and lintegral. The declaration checks are static.",
+        "domains": "The function and path values lie in ℂ. The formal path domain is ℝ and only the ray [0,∞) is used for length and integration. All strictly positive real exponents are included, and the integral lies in the extended nonnegative reals.",
+        "evidence": {
+          "audit_sha256": "fd21627a46e09f85511dfbe8ec5de78aad19271d6a8ff30257b988fa05618636",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a18d674028ded09ea10a36e0159d8017579261bf68cec884f76636a4647d8fef"
+        },
+        "nonvacuity": "For example, f(z)=exp(z) is transcendental entire and the parameterized positive real ray escapes with unit length per unit time. For exponent λ>0 its integral is 1/λ. This illustrates both the nonempty hypothesis class and the separate finiteness bound for each exponent.",
+        "preparer": "site-publication-4acad30f5bfd777f3c79261d0746bbf61e54b8a5",
+        "reviewer": "site-review-P-mI1qRrW4zx8wuWhsVD_GjfHicCYFNfWpbxZhWkKhU",
+        "source_sha256": "0686156ef196ca0d904a4458f70af190fcfc8a69fcd992c0f4bc9fab86ef3dab",
+        "target_digest": "1f21431b0db62d269a77bcab726e40a3e1bf5e74c261560d9d28705ab7cb9b2d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, equation IV.6.3 immediately after Huber’s theorem.",
+        "path": "README.md",
+        "prior_credit": "Huber proved the exponent-by-exponent result. Erdős posed the common-path strengthening. Hayman and Lingham attribute the affirmative answer to Lewis, Rossi and Weitsman. A later unsigned note derives the result from Wu’s theorem.",
+        "revision": "4acad30f5bfd777f3c79261d0746bbf61e54b8a5",
+        "sha256": "0686156ef196ca0d904a4458f70af190fcfc8a69fcd992c0f4bc9fab86ef3dab"
+      },
+      "state": "ready",
+      "target_digest": "1f21431b0db62d269a77bcab726e40a3e1bf5e74c261560d9d28705ab7cb9b2d"
     }
   }
 }
