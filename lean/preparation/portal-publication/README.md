@@ -36,7 +36,7 @@ Location: Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV
 
 Huber proved the exponent-by-exponent result. Erdős posed the common-path strengthening. Hayman and Lingham attribute the affirmative answer to Lewis, Rossi and Weitsman. A later unsigned note derives the result from Wu’s theorem.
 
-Previous manuscript commit: `1dd82a22b28dcf0fdebc66923a657c534c88fe10`
+Previous manuscript commit: `23070883419d8ffabcd35370da97664e893cee7c`
 
 ## 中文题名
 

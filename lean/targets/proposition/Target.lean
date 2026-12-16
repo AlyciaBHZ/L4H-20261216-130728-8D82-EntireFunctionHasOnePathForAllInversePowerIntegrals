@@ -13,5 +13,5 @@ def wishpool_target_prop : Prop :=
     ∃ γ : ℝ → ℂ, Continuous γ ∧
       Tendsto (fun t ↦ ‖γ t‖) atTop atTop ∧
       erdos514IsArcLengthParametrized γ ∧
-      ∀ λ' : ℝ, 0 < λ' →
-        (∫⁻ t in Set.Ici (0 : ℝ), (ENNReal.ofReal (Real.rpow ‖f (γ t)‖ λ'))⁻¹) < ∞
+      ∀ exponent : ℝ, 0 < exponent →
+        (∫⁻ t in Set.Ici (0 : ℝ), (ENNReal.ofReal (Real.rpow ‖f (γ t)‖ exponent))⁻¹) < ∞
