@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "可微条件覆盖路径之外的每个复点，也适用于零点。积分在零点的取值由后续条款刻画。",
+      "clause": "entire-function",
+      "conclusion": "每个满足处处复可微及后续非多项式条件的函数，都必须有一条见证路径来满足共同积分要求。",
+      "definitions": "固定 Mathlib 将 Differentiable 定义为在每一点 DifferentiableAt，标量域取 ℂ 就得到处处复可微。",
+      "dependencies": "固定版 Mathlib 的 FDeriv/Defs.lean 给出 Differentiable 和 DifferentiableAt，Complex/Basic.lean 提供复数的赋范域结构。",
+      "hypotheses": "本款核对 Huber 段落开头给出的 entire function 条件，原问承接这个复分析定义域。",
+      "nonvacuity": "复指数函数处处复可微且为超越整函数，因此这条全称命题适用于实际存在的函数。",
+      "quantifiers": "全称量化覆盖每个从复平面到复平面的函数，复可微条件位于选路之前并约束整个定义域。",
+      "scope_and_credit": "印刷第 249 页第 IV 节第 6 项先写明整函数假设，再在 Huber 定理之后提出同一路径问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零函数和常数函数都属于被排除的多项式。对所有复数点的等式也排除每个有限次数的多项式函数。",
+      "clause": "nonpolynomial",
+      "conclusion": "只有满足非多项式限制的整函数进入路径结论，随后每个合格函数各自选取一条路径。",
+      "definitions": "`p.eval z` 是复系数多项式 p 在复数 z 的求值，全点相等正是作为多项式函数的判据。",
+      "dependencies": "固定版 Mathlib 的 Polynomial/Eval/Defs.lean 定义 `Polynomial.eval`，显式参数顺序为求值点和多项式，点记法据类型选择多项式参数。",
+      "hypotheses": "本款和处处复可微条件共同给出超越整函数，承接原刊 Huber 段落中的 not a polynomial。",
+      "nonvacuity": "复指数在正实轴上的增长超过每一个固定次数的多项式，所以确有函数同时满足两项假设。",
+      "quantifiers": "否定作用于一个存在量词，该量词要求同一复系数多项式的取值在每个复数点都等于 f 的取值。",
+      "scope_and_credit": "排除多项式来自原刊对 Huber 定理的陈述，IV.6.3 紧接该段并沿用同一类函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "时间零包含在有效范围。原点处的常值延拓与右侧路径连续衔接，路径的负半轴取值不参与积分。",
+      "clause": "escape-path",
+      "conclusion": "路径的模长沿完整参数尾部趋于无穷。把 Lean 路径限制在非负实轴便得到冻结稿中的逃逸路径。",
+      "definitions": "`Continuous γ` 要求全域连续，`Tendsto (fun t ↦ ‖γ t‖) atTop atTop` 表示范数最终超过任何给定实阈值。",
+      "dependencies": "固定版 Mathlib 的 Topology/Defs/Basic.lean、Order/Filter/Defs.lean 和 AtTopBot/Defs.lean 分别给出 Continuous、Tendsto 和 atTop。",
+      "hypotheses": "弧长参数化的原路径在非负参数域上连续且逃逸，接上 t≤0 时的常值 γ(0) 即得到全实域连续映射。",
+      "nonvacuity": "严格逃逸可由 γ(t)=t 的实轴嵌入达到，且逃逸路径每段累计长度最终超过任意有限上界。",
+      "quantifiers": "对每个合格的 f 只需存在一个实参数复值连续映射，逃逸条件固定为 t 趋向正无穷时成立。",
+      "scope_and_credit": "趋于无穷远的条件由原刊 Huber 段落中的 tending to infinity 带入 IV.6.3。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同端点给出零长区间。停顿在弧长重参数化时只压缩零长部分，并保留按行走顺序计算的曲线长度。",
+      "clause": "arc-length",
+      "conclusion": "按累积弧长重参数化后，每个非负紧区间的弧长为参数差，弧长积分随之成为对非负时间参数的积分。",
+      "definitions": "`eVariationOn` 对有序分割的相继像点距离之和取上确界。这给出连续复值曲线的弧长。",
+      "dependencies": "固定版 Mathlib 在 Topology/EMetricSpace/BoundedVariation.lean 定义 eVariationOn，Set.Icc 给出闭区间，ENNReal.ofReal 把非负长度嵌入扩展非负实数。",
+      "hypotheses": "路径本身连续且逃逸。局部可求长给出每段有限变差，累积长度由起点距离下界而趋于无穷。",
+      "nonvacuity": "实轴射线每个参数区间的变差就是端点差，实际路径能满足冻结稿所用的弧长条件。",
+      "quantifiers": "弧长条件检查每对实数端点，只要 0≤a≤b 就固定闭区间上的总变差为 b−a。",
+      "scope_and_credit": "原文在 IV.6.2 先指出路径局部可求长，IV.6.3 沿用该类路径与弧长元。弧长参数化是冻结稿对这项条件的等价表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零和负指数处于蕴含式前提之外。任意小的正实指数仍在目标范围内，无需得到统一的有限界。",
+      "clause": "common-path-all-positive-exponents",
+      "conclusion": "一条已经选定的路径必须对全部正实指数给出有限积分。有限上界可以随指数变化。",
+      "definitions": "`exponent` 绑定的是用于模长负幂积分的实指数，同一个绑定名也出现在正性条件和 Real.rpow 的第二个实参数。",
+      "dependencies": "固定版 Lean 的 Term.lean 将 λ 识别为 fun 记号。`exponent` 是标识符，固定版 Mathlib 的 Real.rpow 接受实指数。",
+      "hypotheses": "原刊用 λ>0 给出指数条件，冻结稿中英文都明确是任意正实数，未额外要求函数具有有限阶。",
+      "nonvacuity": "例如复指数沿正实射线对每个 λ>0 的积分都是 1/λ，所有这些有限值来自同一条路径。",
+      "quantifiers": "量词次序为给定 f 后存在 γ，再对每个实数 exponent 全称量化并以严格正性作前提。",
+      "scope_and_credit": "这一量词次序对应 IV.6.3 的 independent of λ。Huber 的 IV.6.2 允许路径随单个指数选取。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正指数下零模长先给出零，ENNReal 取倒数后是 ∞。是否有限由整段积分决定，也涵盖参数端点 t=0。",
+      "clause": "finite-inverse-power-integral",
+      "conclusion": "`< ∞` 表示扩展非负积分有限，对应原刊 IV.6.3 的严格不等式。冻结稿允许在零点定义被积函数值为正无穷。",
+      "definitions": "在模长为正时，先取正实幂再在 ENNReal 中求倒数恰为负幂。限制在 Set.Ici 0 的 lintegral 使用实数 Lebesgue 体积。",
+      "dependencies": "固定版 Mathlib 的 Pow/Real.lean 提供 Real.rpow 与 zero_rpow，ENNReal 提供 ofReal_zero、inv_zero 和 ∞，Lebesgue/Basic.lean 定义集合上的 lintegral。",
+      "hypotheses": "弧长条件使参数的 Lebesgue 体积等于沿曲线的弧长。指数的严格正性使模长为零时 Real.rpow 返回零。",
+      "nonvacuity": "沿正实轴的复指数在每个 λ>0 下给出衰减的函数 exp(−λt)，其非负积分确实有限。",
+      "quantifiers": "积分有限性在固定合格函数和固定见证路径后，对每一个严格为正的实指数分别成立。",
+      "scope_and_credit": "Wu 定理 B 给出所有正权重共用的路径。未署名笔记第 3 节与注 5 用同一截点使截断权重成为原问的模长负幂。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a18d674028ded09ea10a36e0159d8017579261bf68cec884f76636a4647d8fef",
+  "repository": "lean4human/L4H-20261216-130728-8D82-EntireFunctionHasOnePathForAllInversePowerIntegrals",
+  "reviewer_operation": "site-review-P-mI1qRrW4zx8wuWhsVD_GjfHicCYFNfWpbxZhWkKhU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷第 249 页第 IV 节第 6 项先给出 Huber 的 IV.6.2，紧接着用 IV.6.3 问是否存在与 λ 无关的一条路径。冻结稿和 Lean 同时覆盖非多项式整函数、局部可求长并趋于无穷的路径、任意正实指数、按弧长积分及严格有限性。弧长重参数化和负参数常值延拓把原路径转换为 Lean 的参数路径，反向限制则得到原路径条件。未署名笔记第 3 节取 u=max(log|f|,−1)，Wu 定理 B 的共同路径上 u 趋于无穷，对所有 δ>0 只需截去同一初段，注 5 的负幂等式便同时成立。截去初段不会改变逃逸，有限加权积分及紧段上正的权重下界保证局部可求长。该书面推导覆盖 IV.6.3 的完整范围。第 16–17 行的绑定名改动保留这一命题的量词、定义域和结论。",
+  "source_digest": "0686156ef196ca0d904a4458f70af190fcfc8a69fcd992c0f4bc9fab86ef3dab",
+  "target_id": "proposition"
+}
