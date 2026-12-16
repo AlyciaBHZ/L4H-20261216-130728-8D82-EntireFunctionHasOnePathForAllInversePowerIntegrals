@@ -20,6 +20,40 @@ Paul Erdős, Some unsolved problems, A Magyar Tudományos Akadémia Matematikai 
 
 Let $f:\mathbb{C}\to\mathbb{C}$ be complex differentiable everywhere and suppose that it is not a polynomial function.
 
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, equation IV.6.3 immediately after Huber’s theorem.
+
+Huber proved the exponent-by-exponent result. Erdős posed the common-path strengthening. Hayman and Lingham attribute the affirmative answer to Lewis, Rossi and Weitsman. A later unsigned note derives the result from Wu’s theorem.
+
+Previous manuscript commit: `1dd82a22b28dcf0fdebc66923a657c534c88fe10`
+
+## 中文题名
+
+超越整函数沿同一条逃逸路径的所有负幂积分
+
+## 中文题面
+
+趋于无穷远的路径是连续映射 $\gamma:\mathbb{R}\to\mathbb{C}$，满足 $t\to+\infty$ 时 $|\gamma(t)|\to+\infty$。只用到它在 $[0,\infty)$ 上的限制。
+
+对每个这样的 $f$，是否存在一条局部可求长且趋于无穷远的路径 $C$，使每个实数 $\lambda>0$ 都满足
+
+$$
+\int_C |f(z)|^{-\lambda}\,|dz|<\infty?
+$$
+
+这里使用扩展非负弧长积分，在 $f$ 的零点取被积函数值 $+\infty$。也可以将 $C$ 在 $[0,\infty)$ 上按弧长参数化，再对参数积分。
+
+## 中文假设
+
+设 $f:\mathbb{C}\to\mathbb{C}$ 处处复可微，并且不是多项式函数。
+
+## 中文来源说明
+
+Paul Erdős，《Some unsolved problems》，匈牙利科学院数学研究所通讯 6（1961），221–254。印刷第 249 页，第 IV 节第 6 项，公式 IV.6.3，询问能否选取与指数无关的一条路径。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
